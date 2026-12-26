@@ -1,0 +1,54 @@
+{
+  "runs": {
+    "title": "Runs from Garmin",
+    "description": "Every run of 1 km or more in the selected range.",
+    "source": {
+      "kind": "call", "connector": "Garmin", "tool": "garmin_search_activities",
+      "args": { "activity_type": "running", "min_distance": 1000, "limit": 150, "start": "{{start}}", "end": "{{end}}" },
+      "rules": { "start": { "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$" }, "end": { "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$" } }
+    }
+  },
+  "days": {
+    "title": "Daily wellness",
+    "description": "Garmin's daily summary: resting heart rate, stress, body battery, steps and calories.",
+    "source": {
+      "kind": "call", "connector": "Garmin", "tool": "garmin_get_daily_summaries",
+      "args": { "start": "{{start}}", "end": "{{end}}" },
+      "rules": { "start": { "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$" }, "end": { "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$" } }
+    }
+  },
+  "sleep": {
+    "title": "Sleep per night",
+    "description": "Nightly sleep duration, stages, score and Garmin's sleep need.",
+    "source": {
+      "kind": "call", "connector": "Garmin", "tool": "garmin_get_sleep_summaries",
+      "args": { "start": "{{start}}", "end": "{{end}}" },
+      "rules": { "start": { "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$" }, "end": { "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$" } }
+    }
+  },
+  "hrv": {
+    "title": "Overnight HRV",
+    "description": "Garmin's nightly heart-rate variability readings.",
+    "source": {
+      "kind": "call", "connector": "Garmin", "tool": "garmin_get_hrv_summaries",
+      "args": { "start": "{{start}}", "end": "{{end}}" },
+      "rules": { "start": { "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$" }, "end": { "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$" } }
+    }
+  },
+  "zones": {
+    "title": "Heart-rate zones",
+    "description": "The zone floors Garmin uses for your runs.",
+    "source": { "kind": "call", "connector": "Garmin", "tool": "garmin_get_heart_rate_zones", "args": {} }
+  },
+  "fitage": {
+    "title": "Fitness age",
+    "description": "Garmin's fitness age estimate as of today.",
+    "source": { "kind": "call", "connector": "Garmin", "tool": "garmin_get_fitness_age", "args": {} }
+  },
+  "coach": {
+    "title": "Coach notes",
+    "description": "Written assessment, plan, fuel advice and questions. This is judgment, so it is a file that Claude rewrites when you ask.",
+    "source": { "kind": "file", "name": "coach.json", "format": "json", "url": "(the address Claude gets when it uploads your coach.json)" },
+    "staleAfterHours": 48
+  }
+}

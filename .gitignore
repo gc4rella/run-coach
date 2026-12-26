@@ -1,0 +1,6 @@
+sample/
+__pycache__/
+.DS_Store
+# Your own data and notes never belong in this repository
+coach.json
+data/

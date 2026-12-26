@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run Coach, sample data</title>
+<style>
+  /* Stand-ins for the colours and sizes that a Claude dashboard provides. */
+  :root {
+    color-scheme: light dark;
+    --font-anthropic-sans: system-ui, sans-serif; --font-anthropic-serif: Georgia, serif;
+    --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 16px; --cds-gap-lg: 24px; --cds-gap-xl: 32px;
+    --cds-pad-xs: 6px; --cds-pad-sm: 10px; --cds-pad-md: 14px; --cds-pad-lg: 20px; --cds-radius: 10px; --cds-dur-slow: .3s;
+    --cds-font-size-title: 1.75rem; --cds-font-size-heading: 1.15rem; --cds-font-size-body: .95rem; --cds-font-size-caption: .8rem; --cds-font-weight-medium: 600;
+    --color-bg: light-dark(#faf9f5, #1c1b19); --color-panel: light-dark(#fff, #262522); --color-fg: light-dark(#1f1e1b, #f1efe8);
+    --color-fg-muted: light-dark(#66635b, #aaa69b); --color-border-line: light-dark(#e3e0d6, #3b3934);
+    --color-ok: light-dark(#2e7d4f, #6fc08d); --color-warn: light-dark(#a86a00, #e0a94a); --color-bad: light-dark(#b3372b, #ee8576);
+    --cds-surface-popover: light-dark(#fff, #302e2a); --cds-border: var(--color-border-line); --cds-shadow-popover: 0 6px 24px rgb(0 0 0 / .18); --cds-text-secondary: var(--color-fg-muted);
+    --cds-chart-muted: light-dark(#d5d1c5, #4b4841); --cds-chart-axis: light-dark(#a9a598, #6d695f); --cds-chart-grid: light-dark(#ebe8df, #35332e);
+    --cds-chart-reference: light-dark(#77736a, #a39f94); --cds-chart-status-critical: var(--color-bad);
+  }
+  body { margin: 0; padding: 20px; background: var(--color-bg); color: var(--color-fg); }
+  .preview-note { max-width: 1200px; margin: 0 auto 20px; font: .8rem system-ui, sans-serif; color: var(--color-fg-muted); }
+</style>
+<p class="preview-note">Preview with made-up data. In Claude, the same page reads your own Garmin.</p>
+<div id="dash-root"></div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script src="shim.js"></script>
+</html>
